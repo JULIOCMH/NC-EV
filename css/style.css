@@ -10,30 +10,27 @@ max-width: 576px;
 height: 100vh;
 display: grid;
 grid-template-areas: 'navbar navbar navbar'
+                     'filtro filtro filtro'
                      'display display display'
                      'footer footer footer';
-grid-template-rows: 2fr 15fr 1fr;
+grid-template-rows: 1fr 1fr 15fr 1fr;
+}
+body{
+    background-color: whitesmoke;
 }
 .navbar{
+    background-color: rgb(19, 167, 0);
     grid-area: navbar;
-    display: grid;
-    grid-template-areas: 'barra barra barra'
-                         'buscador buscador buscador';
-    grid-template-rows: 2fr 1fr;
-}
-
-.barra{
-    background-color: rgba(51, 244, 63, 0.918);
-    grid-area: barra;
     display: flex;
     justify-content: space-between;
     overflow: hidden;
+    border-radius: 0px 0px 20px 20px;
 }
 
-.barra img{
+.navbar img{
     width: 20%;
 }
-.barra button{
+.navbar button{
     background-color: transparent;
     border-radius: 20px;
     border: solid 1px;
@@ -50,14 +47,14 @@ grid-template-rows: 2fr 15fr 1fr;
     font-size: 100%;
     font-weight: 600;
 }
-.buscador{
-    grid-area: buscador;
+.filtros{
+    grid-area: filtro;
     background-color: whitesmoke;
     display: flex;
     justify-content: center;
     align-items: center;
 }
-.buscador form{
+.filtros form{
     width: 80%;
     height: 80%;
     border: solid 1px black;
@@ -66,41 +63,47 @@ grid-template-rows: 2fr 15fr 1fr;
     justify-content: space-between;
     background-color: white;
 }
-.buscador input{
+.filtros input{
  border: none;
  border-radius: 20px;
  padding-left: 2%;
  padding-right: 50%;
 }
 
-.buscador button{
-    background-color: greenyellow;
+.filtros button{
+    background-color: rgb(19, 167, 0);
     border-radius: 20px;
     width: 10%;
     border: none;
 }
+.busqueda{
+    display: none;
+}
 .display{
     grid-area: display;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    overflow-x: auto ;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
+    overflow: scroll;
+    background-color: white;
 }
-
+.carros{
+    width: 80%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding-top: 20px;
+}
 .cartas{
-    flex: 0 0 auto; 
-    width: 70%;
+    width: 80%;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     border: solid 1px black;
     border-radius: 20px ;
-    margin-right: 10px;
-    scroll-snap-align: center;
-    margin-left: 30%;
-    margin-right: 30%;
 
 }
 .cartas img{
@@ -127,6 +130,20 @@ button a{
     color: white;
     text-decoration: none;
 }
+.button{
+    display: flex;
+    justify-content: end;
+    margin-right: 20px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+.button button{
+    width: 20px;
+    height: 20px;
+}
+.button button a{
+    color: black;
+}
 
 .footer{
     background-color: rgb(19, 167, 0);
@@ -134,40 +151,48 @@ button a{
     display: flex;
     justify-content: center;
     align-items: center;
+    border-radius: 20px 20px 0px 0px;
 }
 .footer img{
     width: 15%;
 }
+.contacto {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-left: 50px;
+}
+.contacto i{
+    font-size: 16px;
+    margin-left: 10px;
+}
 }
 @media (min-width: 576px) {
+body{
+        background-color: whitesmoke;
+    }
     .container{
 height: 100vh;
 display: grid;
 grid-template-areas: 'navbar navbar navbar'
-                     'display display display'
+                     'buscador display display'
                      'footer footer footer';
-grid-template-rows: 2fr 15fr 1fr;
+grid-template-rows: 1fr 15fr 1fr;
+grid-template-columns: 1fr 5fr;
 }
 .navbar{
     grid-area: navbar;
-    display: grid;
-    grid-template-areas: 'barra barra barra'
-                         'buscador buscador buscador';
-    grid-template-rows: 2fr 2fr;
-}
-
-.barra{
-    background-color: rgba(51, 244, 63, 0.918);
-    grid-area: barra;
+    background-color: rgb(19, 167, 0);
     display: flex;
     justify-content: space-between;
     overflow: hidden;
+    border-radius: 0px 0px 30px 30px;
 }
 
-.barra img{
+.navbar img{
     width: 100px;
 }
-.barra button{
+.navbar button{
     background-color: transparent;
     border-radius: 20px;
     border: solid 1px;
@@ -184,42 +209,70 @@ grid-template-rows: 2fr 15fr 1fr;
     font-size: 100%;
     font-weight: 600;
 }
-.buscador{
+.filtros{
     grid-area: buscador;
     background-color: whitesmoke;
     display: flex;
-    justify-content: center;
+    flex-direction: column;
     align-items: center;
+    border-right: solid 1px black;
+    border-radius: 0px 20px 20px 0px;
 }
-.buscador form{
-    width: 80%;
-    height: 80%;
+.filtros form{
+    width: 95%;
+    height: 5%;
     border: solid 1px black;
     border-radius: 20px;
     display: flex;
     justify-content: space-between;
     background-color: white;
+    margin-top: 10px;
 }
-.buscador input{
+.filtros input{
  border: none;
  border-radius: 20px;
  padding-left: 2%;
- padding-right: 50%;
 }
 
-.buscador button{
-    background-color: greenyellow;
+.filtros button{
+    background-color: rgb(19, 167, 0);
     border-radius: 20px;
-    width: 10%;
+    width: 40%;
     border: none;
+}
+.busqueda{
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.busqueda select{
+    border-radius: 20px;
+    width: 13rem;
+    height: 2rem;
+}
+.busqueda button{
+    margin-top: 20px;
+    width: 60%;
+    height: 20px;
+    border: solid 1px rgb(0, 28, 128);
+}
+.busqueda button a{
+    color: rgb(0, 28, 128);
 }
 .display{
     grid-area: display;
-    background-color: rgba(192, 192, 192, 0.302);
+    background-color: whitesmoke;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+.carros{
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 50px;
+    padding-top: 50px;
     padding-left: 100px ;
     padding-right: 100px;
     flex-wrap: wrap;
@@ -255,9 +308,24 @@ h4{
     height: 30px;
     margin-bottom: 20px;
 }
+.cartas button:hover {
+    background-color: rgb(19, 167, 0);
+}
 button a{
     color: white;
     text-decoration: none;
+}
+.button{
+    display: flex;
+    justify-content: end;
+    margin-right: 20px;
+}
+.button button{
+    width: 25px;
+    height: 25px;
+}
+.button button a{
+    color: black;
 }
 
 .footer{
@@ -266,8 +334,19 @@ button a{
     display: flex;
     justify-content: center;
     align-items: center;
+    border-radius: 20px 20px 0px 0px;
 }
 .footer img{
-    width: 8%;
+    width: 80px;
+}
+.contacto {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-left: 50px;
+}
+.contacto i{
+    font-size: 30px;
+    margin-left: 30px;
 }
 }
